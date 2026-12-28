@@ -70,10 +70,9 @@ The project uses the **MNIST (Modified National Institute of Standards and Techn
 **Sparse Categorical Crossentropy** is used because the MNIST labels are provided as integer values from 0 to 9.
 
 It allows the model to learn from integer class labels without requiring one-hot encoding.
-
 ## Model Performance
 
-The model was trained for 16 epochs using the MNIST dataset and evaluated on the unseen test dataset.
+The model was trained for 16 epochs and evaluated on the MNIST test dataset.
 
 | Evaluation Metric | Result |
 |---|---:|
@@ -82,5 +81,3 @@ The model was trained for 16 epochs using the MNIST dataset and evaluated on the
 | Test Loss | **0.0755** |
 
 The model achieves 98.08% accuracy on unseen test data, demonstrating good generalization performance.
-
-The difference between training and test accuracy is approximately 1.28 percentage points.
