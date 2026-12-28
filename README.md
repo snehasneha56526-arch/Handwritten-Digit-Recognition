@@ -73,11 +73,14 @@ It allows the model to learn from integer class labels without requiring one-hot
 
 ## Model Performance
 
-The model was trained for 16 epochs and evaluated on the MNIST test dataset.
+The model was trained for 16 epochs using the MNIST dataset and evaluated on the unseen test dataset.
 
 | Evaluation Metric | Result |
 |---|---:|
 | Training Accuracy | **99.36%** |
-| Test Accuracy | **98.16%** |
+| Test Accuracy | **98.08%** |
+| Test Loss | **0.0755** |
 
-The model achieves strong performance on unseen test data. The difference between training and test accuracy is approximately 1.20 percentage points, indicating a small generalization gap.
+The model achieves 98.08% accuracy on unseen test data, demonstrating good generalization performance.
+
+The difference between training and test accuracy is approximately 1.28 percentage points.
