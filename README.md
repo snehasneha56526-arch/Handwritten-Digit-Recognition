@@ -1,165 +1,125 @@
-# Handwritten Digit Recognition | Deep Learning with TensorFlow
+# ✍️ Handwritten Digit Recognition using TensorFlow
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge\&logo=tensorflow\&logoColor=white)" alt="TensorFlow">   \<img src="[https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white](https://img.shields.io/badge/Keras-D00000?style=for-the-badge\&logo=keras\&logoColor=white)" alt="Keras">   \<img src="[https://img.shields.io/badge/MNIST-Dataset-6C63FF?style=for-the-badge](https://img.shields.io/badge/MNIST-Dataset-6C63FF?style=for-the-badge)" alt="MNIST"> \</p>
+A beginner-friendly Deep Learning project that recognizes handwritten digits (0–9) using the **MNIST dataset** and a neural network built with TensorFlow and Keras.
 
-\<p align="center">   A Deep Learning project that trains a neural network to recognize handwritten digits (0–9) using the MNIST dataset. \</p>
+## 📌 Project Overview
 
----
+The goal of this project is to train a neural network to recognize handwritten digits from grayscale images.
 
-## Overview
+The model learns patterns from handwritten digit images and predicts which digit each image represents.
 
-Handwritten Digit Recognition is an image classification project developed using **Python, TensorFlow, and Keras**.
+## 🖼️ MNIST Dataset – Visual Reference
 
-The project uses the MNIST dataset to train a neural network that identifies handwritten digits from grayscale images.
+The following image illustrates examples of handwritten digits similar to those found in the MNIST dataset.
 
-The objective is to understand the fundamental workflow of a Deep Learning model, from image preprocessing and model training to evaluation and prediction.
+\<p align="center">   \<img src="visual.png" alt="Visual reference of handwritten MNIST digits" width="450"> \</p>
 
-## MNIST Dataset
+## 📊 Dataset Information
 
-The project uses the **MNIST (Modified National Institute of Standards and Technology) dataset**, a widely used benchmark for handwritten digit recognition.
+This project uses the MNIST handwritten digit dataset.
 
+- **Training images:** 60,000
+- **Testing images:** 10,000
+- **Image size:** 28 × 28 pixels
+- **Color:** Grayscale
+- **Number of classes:** 10 (digits 0–9)
 
+## ⚙️ Technologies Used
 
-### Dataset Specifications
+- Python
+- TensorFlow
+- Keras
+- NumPy
+- Matplotlib
 
-| Property         | Description                |
-| ---------------- | -------------------------- |
-| Training samples | 60,000                     |
-| Testing samples  | 10,000                     |
-| Image dimensions | 28 × 28 pixels             |
-| Image format     | Grayscale                  |
-| Classes          | 10 (digits 0–9)            |
-| Pixel range      | 0–255 before normalization |
+## 🧠 Model Training
 
-## Project Workflow
+The neural network was trained using the following configuration:
 
-1. **Dataset Loading** – Load training and testing data using TensorFlow.
-2. **Preprocessing** – Normalize pixel values to a range of 0 to 1.
-3. **Model Configuration** – Configure the neural network and training parameters.
-4. **Model Training** – Train the model using the Adam optimizer.
-5. **Model Evaluation** – Evaluate performance on unseen test data.
-6. **Prediction** – Generate prediction scores and identify the most likely digit.
+| Parameter     | Value                           |
+| ------------- | ------------------------------- |
+| Optimizer     | Adam                            |
+| Loss Function | Sparse Categorical Crossentropy |
+| Metric        | Accuracy                        |
+| Epochs        | 16                              |
 
-## Technologies & Libraries
+### Why Sparse Categorical Crossentropy?
 
-| Technology | Purpose                 |
-| ---------- | ----------------------- |
-| Python     | Programming language    |
-| TensorFlow | Deep Learning framework |
-| Keras      | Neural network API      |
-| NumPy      | Numerical operations    |
-| Matplotlib | Data visualization      |
+The MNIST dataset provides labels as integer values (0–9). Sparse Categorical Crossentropy accepts integer labels directly without converting them into one-hot encoded vectors.
 
-## Model Configuration
+## 📈 Model Performance
 
-| Parameter         | Configuration                   |
-| ----------------- | ------------------------------- |
-| Dataset           | MNIST                           |
-| Optimizer         | Adam                            |
-| Loss function     | Sparse Categorical Crossentropy |
-| Evaluation metric | Accuracy                        |
-| Training epochs   | 16                              |
-
-### Loss Function
-
-**Sparse Categorical Crossentropy** is used because the MNIST labels are provided as integer values from 0 to 9.
-
-It allows the model to learn from integer class labels without requiring one-hot encoding.
-
-## Model Performance
-
-The model was trained for 16 epochs and evaluated on the MNIST test dataset.
-
-\<p align="center">
-&#x20; \<strong>Test Accuracy\</strong>\<br>
-&#x20; \<img src="[https://img.shields.io/badge/98.16%25-Model%20Accuracy-2E8B57?style=for-the-badge](https://img.shields.io/badge/98.16%25-Model%20Accuracy-2E8B57?style=for-the-badge)" alt="98.16% test accuracy">
-\</p>
-
-| Evaluation Metric |     Result |
+| Metric            |     Result |
 | ----------------- | ---------: |
 | Training Accuracy | **99.36%** |
 | Testing Accuracy  | **98.16%** |
 | Training Loss     |     0.0191 |
 | Testing Loss      |     0.0945 |
 
-The model achieved **98.16% accuracy on unseen test images**, demonstrating its ability to recognize handwritten digits.
+The model achieved **98.16% accuracy** on the test dataset.
 
-## Prediction Process
+## 🔍 How Prediction Works
 
-The trained model produces prediction scores for the ten digit classes.
+1. Select a handwritten digit image.
+2. Normalize the pixel values.
+3. Pass the image to the trained neural network.
+4. Obtain prediction scores for digits 0–9.
+5. Use `argmax` to identify the digit with the highest score.
 
-The `argmax()` function identifies the index with the highest score, which represents the predicted digit.
-
-```python
-import numpy as np
-
-my_image = x_test[0]
-
-prediction = model.predict(
-    my_image.reshape(1, 28, 28)
-)
-
-predicted_number = np.argmax(prediction)
-
-print("Predicted number:", predicted_number)
-print("Actual number:", y_test[0])
-```
-
-## Repository Structure
+## 📁 Project Structure
 
 ```text
 Handwritten-Digit-Recognition/
 │
 ├── digit_recognition.ipynb
-├── images/
-│   └── visual.png
+├── visual.png
 └── README.md
 ```
 
-## Getting Started
+## 🚀 How to Run
 
-### 1. Clone the repository
+1. Clone this repository:
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/Handwritten-Digit-Recognition.git
 ```
 
-### 2. Navigate to the project directory
+2. Open the project folder:
 
 ```bash
 cd Handwritten-Digit-Recognition
 ```
 
-### 3. Install dependencies
+3. Install the required libraries:
 
 ```bash
 pip install tensorflow numpy matplotlib
 ```
 
-### 4. Run the notebook
+4. Open `digit_recognition.ipynb` using Jupyter Notebook or Google Colab.
 
-Open `digit_recognition.ipynb` in Google Colab or Jupyter Notebook and execute the cells.
+5. Run the notebook cells to train and evaluate the model.
 
-## Key Learnings
+## 📚 What I Learned
 
-- Loading and exploring image datasets.
-- Image preprocessing and pixel normalization.
-- Understanding neural network training.
-- Working with TensorFlow and Keras.
-- Understanding optimizers and loss functions.
-- Evaluating classification performance.
-- Generating predictions using a trained model.
+- Understanding the MNIST dataset.
+- Loading and preprocessing image data.
+- Normalizing pixel values.
+- Building a neural network using TensorFlow and Keras.
+- Understanding loss functions and optimizers.
+- Training and evaluating a classification model.
+- Making predictions using a trained model.
+- Understanding training accuracy and testing accuracy.
 
-## Future Enhancements
+## 🔮 Future Improvements
 
-- Develop an interactive handwritten digit drawing interface.
-- Support predictions on user-uploaded images.
-- Display prediction confidence scores.
+- Build an interface to draw handwritten digits.
+- Allow users to upload their own digit images.
+- Display prediction confidence.
 - Experiment with different neural network architectures.
 
 ---
 
 \<p align="center">
-&#x20; \<strong>Built with Python & TensorFlow\</strong>\<br>
-&#x20; Exploring Deep Learning, one project at a time.
+&#x20; Made with ❤️ while learning Deep Learning
 \</p>
