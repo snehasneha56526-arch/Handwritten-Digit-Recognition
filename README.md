@@ -75,11 +75,9 @@ It allows the model to learn from integer class labels without requiring one-hot
 
 The model was trained for 16 epochs and evaluated on the MNIST test dataset.
 
-<p align="center">
-  <strong>Test Accuracy</strong><br>
-  <img src="https://img.shields.io/badge/98.16%25-Model%20Accuracy-2E8B57?style=for-the-badge" alt="98.16% test accuracy">
-</p>
-
 | Evaluation Metric | Result |
 |---|---:|
-| Training Accuracy | **99.36%
+| Training Accuracy | **99.36%** |
+| Test Accuracy | **98.16%** |
+
+The model achieves strong performance on unseen test data. The difference between training and test accuracy is approximately 1.20 percentage points, indicating a small generalization gap.
