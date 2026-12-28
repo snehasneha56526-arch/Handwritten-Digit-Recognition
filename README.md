@@ -25,13 +25,6 @@ The objective is to understand the fundamental workflow of a Deep Learning model
 
 The project uses the **MNIST (Modified National Institute of Standards and Technology) dataset**, a widely used benchmark for handwritten digit recognition.
 
-<p align="center">
-  <img src="visual.png" alt="Illustrative reference of handwritten MNIST digits" width="450">
-</p>
-<p align="center">
-  <em>Illustrative reference showing handwritten digit samples and digit classes.</em>
-</p>
-
 ### Dataset Specifications
 
 | Property | Description |
